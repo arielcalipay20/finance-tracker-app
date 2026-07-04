@@ -35,11 +35,11 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   );
 }
 
-export default function useAuth() {
+export const useAuth = () => {
   // create custom hook to consume the context
   const context = useContext(AuthContext);
   if (!context) {
     throw new Error("useAuth must be used within AuthProvider");
   }
   return context;
-}
+};
